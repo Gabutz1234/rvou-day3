@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RVOU DAY 3</title>
+
+    <style>
+        #block{
+            margin-left: 30px;
+            margin-top: 30px;
+            background-color: #101010;
+            width: 100px;
+            height: 200px;
+
+            padding-top: 10px;
+        }
+
+        .light{
+            margin-left: 25px;
+            background-color: #444;
+            border-radius: 50px;
+            height: 50px;
+            width: 50px;
+            margin-bottom: 20px;
+        }
+
+        #btn{
+            margin-left: 30px;
+            margin-top: 10px;
+            background-color: rebeccapurple;
+            border-radius: 50px;
+            width: 100px;
+
+            color: white;
+            text-align: center;
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+
+        #red{
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <div id="block">
+        <div class="light" id="red"></div>
+        <div class="light" id="yellow"></div>
+        <div class="light" id="green"></div>
+    </div>
+    <div id="btn">Start</div>
+
+    <br>
+    <h3>RVOU DAY 3</h3>
+    <p>Udin Salamanca</p>
+
+    <script>
+        const redLight = document.getElementById("red")
+        const yellowLight = document.getElementById("yellow")
+        const greenLight = document.getElementById("green")
+
+        const button = document.getElementById("btn")
+
+        let current = "red"
+
+        function changeLight(){
+            if(current == "red"){
+                redLight.style.backgroundColor = "#444";
+                yellowLight.style.backgroundColor = "yellow";
+                setTimeout(() => {
+                    greenLight.style.backgroundColor = "green";
+                    yellowLight.style.backgroundColor = "#444";
+                }, 500);
+                current = "green"
+            }
+            else{
+                greenLight.style.backgroundColor = "#444";
+                yellowLight.style.backgroundColor = "yellow";
+                setTimeout(() => {
+                    redLight.style.backgroundColor = "red";
+                    yellowLight.style.backgroundColor = "#444";
+                }, 500);
+                current = "red"
+            }
+        }
+
+        button.addEventListener("click", changeLight)
+    </script>
+</body>
+</html>
